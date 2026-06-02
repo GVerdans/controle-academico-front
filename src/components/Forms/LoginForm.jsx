@@ -38,6 +38,9 @@ export default function LoginForm() {
       console.log(err);
       setLoadingReg(false);
     }
+    setUsernameReg('');
+    setPasswordReg('');
+    setName('');
   }
 
   async function handleSubmit(event) {
