@@ -2,6 +2,7 @@ import Home from '../pages/Home/Home';
 import MateriasPage from '../pages/Lista-Materias/MateriasPage';
 import BemVindoPage from '../pages/Bem-Vindo/bemVindo';
 import CadastrarMateriaPage from '../pages/CriarMateria/CriarMateriaPage';
+import CadastrarSeMateria from '../pages/Cadastrar-se-materia/Cadastrar-se-materia';
 import PrivateRoute from './PrivateRoutes';
 import PublicRoutes from './PublicRoutes';
 
@@ -52,7 +53,7 @@ export const appRoutes = [
     showCard: true,
     element: (
       <PrivateRoute>
-        <element />
+        <CadastrarSeMateria />
       </PrivateRoute>
     ),
   },
