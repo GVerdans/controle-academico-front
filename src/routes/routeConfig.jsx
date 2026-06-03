@@ -46,4 +46,14 @@ export const appRoutes = [
       </PrivateRoute>
     ),
   },
+  {
+    name: 'Matricular-se em uma matéria',
+    path: '/matricular-materia',
+    showCard: true,
+    element: (
+      <PrivateRoute>
+        <element />
+      </PrivateRoute>
+    ),
+  },
 ];
