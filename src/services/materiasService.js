@@ -62,5 +62,29 @@ export async function ListaMinhasMateriasService() {
     const responseText = await response.text();
     throw new Error(responseText || 'Erro ao Buscar Matérias !');
   }
-  return await response.json();
+  return response.json();
+}
+
+export async function AtualizarMateriaService(id_matricula, nota_1, nota_2) {
+  const URL_ATUALIZA_USERS_MATERIAS =
+    'https://controle-academico-api.onrender.com/api/users-materias';
+  const response = await fetch(
+    `${URL_ATUALIZA_USERS_MATERIAS}/${id_matricula}`,
+    {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        ...getAuthHeaders(),
+      },
+      body: JSON.stringify({ nota_1, nota_2 }),
+    },
+  );
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.error || 'Erro ao atualizar matéria');
+  }
+
+  return data;
 }
