@@ -26,7 +26,7 @@ export default function ListaMinhasMaterias() {
         ) : (
           minhasMaterias.map((mat) => (
             <CardSimple key={mat.id_materia} namecard={mat.nome}>
-              <div className="mt-3 border-t pt-3 w-full">
+              <div className="mt-3 border-t pt-3 w-full p-3">
                 <div className="flex justify-between">
                   <span className="font-medium">N1</span>
                   <span>{mat.nota_1 ?? '-'}</span>
