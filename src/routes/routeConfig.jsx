@@ -3,6 +3,7 @@ import MateriasPage from '../pages/Lista-Materias/MateriasPage';
 import BemVindoPage from '../pages/Bem-Vindo/bemVindo';
 import CadastrarMateriaPage from '../pages/CriarMateria/CriarMateriaPage';
 import CadastrarSeMateria from '../pages/Cadastrar-se-materia/Cadastrar-se-materia';
+import ListaMinhasMaterias from '../pages/ListaMInhasMaterias/ListaMinhasMaterias';
 import PrivateRoute from './PrivateRoutes';
 import PublicRoutes from './PublicRoutes';
 
@@ -63,7 +64,7 @@ export const appRoutes = [
     showCard: true,
     element: (
       <PrivateRoute>
-        <elemtn />
+        <ListaMinhasMaterias />
       </PrivateRoute>
     ),
   },
