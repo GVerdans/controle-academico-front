@@ -62,6 +62,5 @@ export async function ListaMinhasMateriasService() {
     const responseText = await response.text();
     throw new Error(responseText || 'Erro ao Buscar Matérias !');
   }
-
   return await response.json();
 }
