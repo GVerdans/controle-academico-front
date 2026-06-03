@@ -2,18 +2,40 @@ import { Link } from 'react-router-dom';
 
 export default function ListCards({ options }) {
   return (
-    <>
-      <div className="border border-emerald-900 rounded-xl mx-20 flex justify-center">
-        {options.map((el) => (
-          <Link
-            className="flex justify-center items-center text-center bg-white w-auto h-20 m-5 px-3
-            rounded hover:bg-slate-400 transition delay-100"
-            key={el.name}
-            to={el.path}>
-            <p className="font-semibold">{el.name}</p>
-          </Link>
-        ))}
-      </div>
-    </>
+    <div
+      className="
+        flex flex-wrap
+        justify-center
+        items-center
+        gap-4
+        p-6
+      ">
+      {options.map((el) => (
+        <Link
+          key={el.name}
+          to={el.path}
+          className="
+            min-w-56
+            h-24
+            px-10
+            flex
+            items-center
+            justify-center
+            rounded-xl
+            bg-white
+            shadow-md
+            font-semibold
+            text-slate-800
+            transition-all
+            duration-200
+            hover:bg-emerald-500
+            hover:text-white
+            hover:scale-105
+            hover:shadow-lg
+          ">
+          {el.name}
+        </Link>
+      ))}
+    </div>
   );
 }

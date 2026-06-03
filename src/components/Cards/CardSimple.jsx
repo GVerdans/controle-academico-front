@@ -1,16 +1,22 @@
-export default function CardSimple({ namecard, onClick, children }) {
+export default function CardSimple({ namecard, children }) {
   return (
-    <>
-      <div className="rounded-xl flex justify-center">
-        <div
-          className="flex flex-col justify-center items-center text-center bg-white w-auto h-20 m-5 px-3 cursor-pointer
-            rounded hover:bg-slate-400 transition delay-100"
-          key={namecard}
-          onClick={onClick}>
-          <p className="font-semibold">{namecard}</p>
-          {children}
-        </div>
-      </div>
-    </>
+    <div
+      className="
+        w-80
+        bg-white
+        rounded-xl
+        shadow-md
+        p-5
+        transition-all
+        duration-200
+        hover:shadow-xl
+        hover:-translate-y-1
+      ">
+      <h2 className="text-center text-lg font-bold text-slate-800">
+        {namecard}
+      </h2>
+
+      {children}
+    </div>
   );
 }
