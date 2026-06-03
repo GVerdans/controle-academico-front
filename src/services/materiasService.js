@@ -49,3 +49,19 @@ export async function MatricularMateriaService(id_materia) {
 
   return response.json();
 }
+
+export async function ListaMinhasMateriasService() {
+  const URL_LISTA_MINHAS_MATERIAS =
+    'https://controle-academico-api.onrender.com/api/users-materias';
+  const response = await fetch(URL_LISTA_MINHAS_MATERIAS, {
+    method: 'GET',
+    headers: getAuthHeaders(),
+  });
+
+  if (!response.ok) {
+    const responseText = await response.text();
+    throw new Error(responseText || 'Erro ao Buscar Matérias !');
+  }
+
+  return await response.json();
+}
