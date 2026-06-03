@@ -14,40 +14,23 @@ export default function ListaMaterias() {
         console.error('Erro ao buscar dados', err);
       }
     }
+
     fetchData();
   }, []);
 
-  const matAgrupadas = materias.reduce((ac, materia) => {
-    const periodo = materia.periodo;
-
-    if (!ac[periodo]) {
-      ac[periodo] = [];
-    }
-    ac[periodo].push(materia);
-
-    return ac;
-  }, {});
-
   return (
     <>
-      <div className="flex flex-wrap items-center justify-center gap-5">
-        {Object.entries(matAgrupadas).map(([periodo, materiasPeriodo]) => (
+      <div className="flex flex-wrap justify-center gap-1 pt-10">
+        {materias.map((materia) => (
           <div
-            key={periodo}
-            className="flex flex-col justify-center items-center bg-white m-5 w-100
-            rounded shadow-white shadow-md">
-            <h1 className="font-bold text-xl m-2">{`${periodo}º Período`}</h1>
-            <hr className="border w-full" />
-            {materiasPeriodo.map((materia) => (
-              <p
-                key={materia.materia_id}
-                className="my-2 capitalize font-medium">
-                {materia.nome}
-              </p>
-            ))}
+            key={materia.id_materia}
+            className="flex flex-col justify-center items-center bg-white m-2 w-72
+            rounded shadow-white shadow-md p-4">
+            <h2 className="font-bold text-lg capitalize">{materia.nome}</h2>
           </div>
         ))}
       </div>
+
       <div className="mt-5 flex justify-center">
         <BackBtn />
       </div>

@@ -19,7 +19,7 @@ export const appRoutes = [
     ),
   },
   {
-    name: 'Materias por Período',
+    name: 'Todas as Matérias',
     path: '/materias-page',
     showCard: true,
     element: (
