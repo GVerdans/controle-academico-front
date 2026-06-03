@@ -31,3 +31,21 @@ export async function CreateMateria(data) {
 
   return response.json();
 }
+
+export async function MatricularMateriaService(id_materia) {
+  const URL_MATRICULA =
+    'https://controle-academico-api.onrender.com/api/users-materias/enroll';
+
+  const response = await fetch(URL_MATRICULA, {
+    method: 'POST',
+    headers: getAuthHeaders(),
+    body: JSON.stringify({ id_materia }),
+  });
+
+  if (!response.ok) {
+    const errorText = await response.text();
+    throw new Error(errorText);
+  }
+
+  return response.json();
+}
