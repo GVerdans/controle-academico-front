@@ -57,4 +57,14 @@ export const appRoutes = [
       </PrivateRoute>
     ),
   },
+  {
+    name: 'Minhas Matérias',
+    path: '/minhas-materias',
+    showCard: true,
+    element: (
+      <PrivateRoute>
+        <elemtn />
+      </PrivateRoute>
+    ),
+  },
 ];
